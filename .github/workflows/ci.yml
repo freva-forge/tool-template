@@ -1,0 +1,47 @@
+# Makes a tool from the template and runs its checks and tests.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: A tool from the template (${{ matrix.license }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        license: [mit, gpl-3.0]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # copier copies from git
+
+      - name: Make a tool
+        run: |
+          pipx run copier copy --trust --defaults --vcs-ref HEAD \
+            -d tool_name=demo-tool \
+            -d "summary=A tool made by the template's CI." \
+            -d "author_name=freva-forge CI" \
+            -d author_email=ci@example.org \
+            -d "maintainers=freva-forge-bot" \
+            -d license=${{ matrix.license }} \
+            . "$RUNNER_TEMP/demo-tool"
+
+      - uses: prefix-dev/setup-pixi@v0.11.3
+        with:
+          manifest-path: ${{ runner.temp }}/demo-tool/pixi.toml
+          locked: false
+          environments: default test
+
+      - name: Check and test it
+        working-directory: ${{ runner.temp }}/demo-tool
+        run: |
+          pixi run -e test check
+          pixi run -e test test

@@ -1,0 +1,75 @@
+# The template of a freva-forge tool: https://github.com/freva-forge/tool-template
+#
+#   copier copy gh:freva-forge/tool-template my-tool    # a new tool
+#   copier update                                       # in a tool: the template's news
+#
+# The tool's own files (manifest, environment, code, tests) are written
+# once and never overwritten by an update; the rest (CI, licence, README
+# skeleton, pre-commit) follows the template.
+
+_min_copier_version: "9.0"
+_subdirectory: template
+_answers_file: .copier-answers.yml
+_skip_if_exists:
+  - freva-tool.toml
+  - pixi.toml
+  - pixi.lock
+  - src
+  - tests
+  - README.md
+
+tool_name:
+  type: str
+  help: "The tool's name: lower case letters, digits, - and _"
+  validator: >-
+    {% if not (tool_name | regex_search('^[a-z0-9][a-z0-9_-]{0,63}$')) %}
+    lower case letters, digits, - and _, starting with a letter or digit, at most 64
+    {% endif %}
+
+title:
+  type: str
+  help: A short title, shown in tool lists
+  default: "{{ tool_name | replace('-', ' ') | replace('_', ' ') | title }}"
+
+summary:
+  type: str
+  help: One sentence on what the tool does
+  validator: "{% if not summary %}say in a sentence what the tool does{% endif %}"
+
+author_name:
+  type: str
+  help: Your name
+
+author_email:
+  type: str
+  help: Your e-mail address
+  validator: "{% if '@' not in author_email %}an e-mail address, please{% endif %}"
+
+maintainers:
+  type: str
+  help: "GitHub handles of the maintainers, separated by commas (without @)"
+  validator: >-
+    {% for handle in maintainers.split(',') %}{% if not (handle | trim | regex_search('^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$')) %}not a GitHub handle: {{ handle | trim }}
+    {% endif %}{% endfor %}
+
+license:
+  type: str
+  help: The tool's licence
+  choices:
+    MIT: mit
+    BSD 3-Clause: bsd-3-clause
+    Apache 2.0: apache-2.0
+    GPL 3.0: gpl-3.0
+  default: mit
+
+python_version:
+  type: str
+  help: The Python version of the tool's environment
+  choices: ["3.12", "3.13", "3.14"]
+  default: "3.13"
+
+year:
+  type: int
+  help: The year of the copyright
+  default: 2026
+  when: false

@@ -1,0 +1,1 @@
+{% filter replace('[year]', year | string) | replace('[fullname]', author_name) %}{% include 'licenses/' ~ license ~ '.txt' %}{% endfilter %}
