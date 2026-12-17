@@ -45,3 +45,7 @@ jobs:
         run: |
           pixi run -e test check
           pixi run -e test test
+
+      - name: Its workflows are valid
+        working-directory: ${{ runner.temp }}/demo-tool
+        run: pipx run --spec actionlint-py actionlint .github/workflows/*.yml

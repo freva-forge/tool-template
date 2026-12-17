@@ -36,17 +36,22 @@ handles) and a licence (MIT unless you choose another).
 | `src/`, `tests/` | no | the code and its tests (an example to start from) |
 | `README.md` | no | written once |
 | `.github/workflows/ci.yml` | yes | check, test, and on a tag: tag = version |
+| `.github/workflows/bot.yml` | yes | passes `@freva-forge-admin, please …` on to the bot |
 | `LICENSE`, `forge.toml` | yes | the licence, the maintainers |
 | `.pre-commit-config.yaml`, `.gitignore` | yes | |
 
-Files that follow the template are updated in every tool repository by a
-pull request from freva-forge's bot (`copier update`); please review it.
-Your own files are never touched.
+Files that follow the template come up to date when a tool's maintainers
+ask: `@freva-forge-admin, please rerender` in an issue, and the bot opens
+a pull request (`copier update`). Your own files are never touched.
+`please update` also updates `pixi.lock`, `please check` runs the checks
+and tests. Nothing runs on a schedule.
 
 ## Changing the template
 
 Open a pull request here. The CI makes a tool from the template and runs
 its checks and tests, so a change that breaks tools fails here first.
+Renovate keeps the template's actions (pinned to commits) and pre-commit
+hooks up to date; tools get them with their next rerender.
 
 ## Licence
 

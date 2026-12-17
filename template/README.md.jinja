@@ -30,6 +30,16 @@ pixi run -e test freva-tool try variable=tas \
 `pixi.toml` is the environment: add what the tool needs and commit
 `pixi.lock`. The code is in `src/`, the tests in `tests/`.
 
+## Asking the bot
+
+Maintainers can write in an issue or a comment here:
+
+- `@freva-forge-admin, please rerender`: the files that follow
+  [the template](https://github.com/freva-forge/tool-template) (CI,
+  pre-commit, licence) up to date, as a pull request;
+- `@freva-forge-admin, please update`: that, and a new `pixi.lock`;
+- `@freva-forge-admin, please check`: the checks and tests, as a comment.
+
 ## Releasing
 
 Bump `version` in `freva-tool.toml`, then tag it: `git tag v0.2.0 && git push --tags`.
