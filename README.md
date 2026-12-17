@@ -37,6 +37,7 @@ handles) and a licence (MIT unless you choose another).
 | `README.md` | no | written once |
 | `.github/workflows/ci.yml` | yes | check, test, and on a tag: tag = version |
 | `.github/workflows/bot.yml` | yes | passes `@freva-forge-admin, please …` on to the bot |
+| `.github/ISSUE_TEMPLATE/` | yes | issue forms: bug, idea, "🤖 Use a bot command" |
 | `LICENSE`, `forge.toml` | yes | the licence, the maintainers |
 | `.pre-commit-config.yaml`, `.gitignore` | yes | |
 
