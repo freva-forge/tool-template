@@ -38,21 +38,26 @@ handles) and a licence (MIT unless you choose another).
 | `.github/workflows/ci.yml` | yes | check, test, and on a tag: tag = version |
 | `.github/workflows/bot.yml` | yes | passes `@freva-forge-admin, please …` on to the bot |
 | `.github/ISSUE_TEMPLATE/` | yes | issue forms: bug, idea, "🤖 Use a bot command" |
-| `LICENSE`, `forge.toml` | yes | the licence, the maintainers |
+| `.freva-forge.toml` | no, it's yours | the maintainers, the licence, what the bot may do by itself (`[bot]`) |
+| `LICENSE` | yes | the licence text |
 | `.pre-commit-config.yaml`, `.gitignore` | yes | |
 
-Files that follow the template come up to date when a tool's maintainers
-ask: `@freva-forge-admin, please rerender` in an issue, and the bot opens
-a pull request (`copier update`). Your own files are never touched.
-`please update` also updates `pixi.lock`, `please check` runs the checks
-and tests. Nothing runs on a schedule.
+When the template changes, the bot opens a rerender pull request
+(`copier update`) in every tool whose `.freva-forge.toml` has `rerender = "auto"`
+(the default), and merges it once green where the maintainers set
+`automerge = true`. With `update = "weekly"`, a tool also gets a pixi
+update pull request every Monday, never merged by the bot. Everything else
+is on request: `@freva-forge-admin, please rerender | update | check` in
+an issue, or the form "🤖 Use a bot command". Your own files are never
+touched.
 
 ## Changing the template
 
 Open a pull request here. The CI makes a tool from the template and runs
 its checks and tests, so a change that breaks tools fails here first.
 Renovate keeps the template's actions (pinned to commits) and pre-commit
-hooks up to date; tools get them with their next rerender.
+hooks up to date. Every merge that changes the template starts the
+rerender of the tools (`.github/workflows/tools.yml`).
 
 ## Licence
 

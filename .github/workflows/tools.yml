@@ -1,0 +1,32 @@
+# After a change to the template: freva-forge/staged-tools' migrate.yml
+# rerenders every tool that allows it (rerender = "auto" in its .freva-forge.toml),
+# and merges where the maintainers turned on automerge.
+name: Rerender the tools
+
+on:
+  push:
+    branches: [main]
+    paths: ["template/**", "copier.yml", "licenses/**"]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rerender:
+    name: Rerender the tools
+    runs-on: ubuntu-latest
+    steps:
+      - name: The dispatch token
+        id: dispatch
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.FORGE_DISPATCH_APP_ID }}
+          private-key: ${{ secrets.FORGE_DISPATCH_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: staged-tools
+
+      - name: Start the migration
+        env:
+          GH_TOKEN: ${{ steps.dispatch.outputs.token }}
+          FORGE: ${{ github.repository_owner }}/staged-tools
+        run: gh workflow run migrate.yml -R "$FORGE" -f kind=rerender

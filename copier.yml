@@ -3,14 +3,15 @@
 #   copier copy gh:freva-forge/tool-template my-tool    # a new tool
 #   copier update                                       # in a tool: the template's news
 #
-# The tool's own files (manifest, environment, code, tests) are written
-# once and never overwritten by an update; the rest (CI, licence, README
-# skeleton, pre-commit) follows the template.
+# The tool's own files (manifest, environment, code, tests, .freva-forge.toml)
+# are written once and never overwritten by an update; the rest (CI,
+# licence, issue forms, pre-commit) follows the template.
 
 _min_copier_version: "9.0"
 _subdirectory: template
 _answers_file: .copier-answers.yml
 _skip_if_exists:
+  - .freva-forge.toml
   - freva-tool.toml
   - pixi.toml
   - pixi.lock
